@@ -60,12 +60,15 @@ export default function Poke() {
     <div className="bg-blue-500 h-screen w-full flex flex-col justify-center items-center gap-4">
       <div className="text-2xl font-bold text-white">Score: {score}</div>
 
-      <section className="w-full max-w-md aspect-square flex justify-center items-center">
+        <section className="w-full border px-25">
+            <img src="/whosthatpokemon.png" alt="who's that pokemon" />
+        </section>
+      <section className="w-full max-w-md h-auto border flex justify-center items-center">
         {pokeMon?.sprites.back_shiny ? (
           <img
             src={pokeMon.sprites.back_shiny}
             alt="Mystery Pokémon"
-            className="brightness-0"
+            className="brightness-0 h-full w-full object-cover"
           />
         ) : (
           <div className="p-10 text-white">
@@ -76,6 +79,14 @@ export default function Poke() {
 
       {message && <p className="text-white">{message}</p>}
 
+    <section className="fixed bottom-0 mb-8 bg-black/15 backdrop-blur-md shadow-lg border border-white/50 rounded-4xl p-5 w-[95vw] flex flex-col gap-2 items-center">
+    <button
+        onClick={getPokemon}
+        disabled={loading}
+        className="mb-5 w-[20vw] max-w-32 disabled:opacity-50"
+      >
+        <img src="/pokeball.svg" alt="Poké Ball" />
+      </button>
       <form onSubmit={handleGuess} className="flex gap-2">
         <input
           type="text"
@@ -83,24 +94,17 @@ export default function Poke() {
           onChange={(e) => setGuess(e.target.value)}
           placeholder="Who's that Pokémon?"
           disabled={!pokeMon || loading}
-          className="border bg-white px-3 py-2 rounded disabled:opacity-50"
+          className="border border-white/60 bg-black/15 px-2 py-3 rounded-full"
         />
         <button
           type="submit"
           disabled={!pokeMon || loading}
-          className="border bg-white px-4 py-2 rounded disabled:opacity-50"
+          className="border border-white/60 bg-black/15 px-2 py-3 rounded-full"
         >
           Guess
         </button>
       </form>
-
-      <button
-        onClick={getPokemon}
-        disabled={loading}
-        className="border w-[20vw] max-w-32 disabled:opacity-50"
-      >
-        <img src="/pokeball.svg" alt="Poké Ball" />
-      </button>
+      </section>
     </div>
   );
 }
