@@ -48,11 +48,11 @@ export default function Poke() {
     if (normalize(guess) === normalize(pokeMon.name)) {
       setScore((s) => s + 1);
       setMessage(`Correct! It was ${pokeMon.name}`);
-      await getPokemon(); // next pokemon
+      await getPokemon();
     } else {
       setScore((s) => s - 1);
       setMessage("Wrong, try again");
-      setGuess(""); // same pokemon, try again
+      setGuess(""); 
     }
   };
 
@@ -60,10 +60,12 @@ export default function Poke() {
     <div className="bg-blue-500 h-screen w-full flex flex-col justify-center items-center gap-4">
       <div className="text-2xl font-bold text-white">Score: {score}</div>
 
-        <section className="w-full border px-25">
+        <section className="w-full px-25">
             <img src="/whosthatpokemon.png" alt="who's that pokemon" />
         </section>
-      <section className="w-full max-w-md h-auto border flex justify-center items-center">
+        {message && <p className="text-white">{message}</p>}
+
+      <section className="w-full max-w-md h-auto flex justify-center items-start">
         {pokeMon?.sprites.back_shiny ? (
           <img
             src={pokeMon.sprites.back_shiny}
@@ -77,7 +79,6 @@ export default function Poke() {
         )}
       </section>
 
-      {message && <p className="text-white">{message}</p>}
 
     <section className="fixed bottom-0 mb-8 bg-black/15 backdrop-blur-md shadow-lg border border-white/50 rounded-4xl p-5 w-[95vw] flex flex-col gap-2 items-center">
     <button
