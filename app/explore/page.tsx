@@ -152,12 +152,12 @@ export default function ExplorePage() {
 				</footer>
 			</div>
 
-			<div className="fixed inset-x-0 bottom-0 z-20 flex justify-center px-5 py-8 pb-5">
+			<div className="fixed inset-x-0 bottom-0 z-20 flex justify-center px-5 py-4 pb-5">
 				<input
 					value={query}
 					onChange={(event) => updateQuery(event.target.value)}
 					placeholder="Search Pokémon"
-					className="w-full max-w-md rounded-full py-8 border border-white/60 bg-black/15 px-5 text-sm text-slate-800 outline-none backdrop-blur-xl placeholder:text-slate-600"
+					className="w-full max-w-md rounded-full py-5 border border-white/60 bg-black/15 px-5 text-sm text-slate-800 outline-none backdrop-blur-xl placeholder:text-slate-600"
 					aria-label="Search Pokémon by name"
 				/>
 			</div>
