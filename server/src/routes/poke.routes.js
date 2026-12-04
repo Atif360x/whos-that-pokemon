@@ -1,21 +1,17 @@
 const express = require("express");
+const { registerUser, loginUser, getUser } = require("../controller/poke.controller");
+
 
 const router = express.Router();
 
-router.get("/", (req, res) => {
-	res.status(200).json({ message: "Welcome" });
-});
+router.post("/reg", (req, res), registerUser);
 
-router.post("/reg", (req, res) => {
-	res.status(501).json({ message: "Registration endpoint" });
-});
-
-router.post("/login", (req, res) => {
-	res.status(501).json({ message: "Login endpoint" });
-});
+router.post("/login", (req, res), loginUser);
 
 router.get("/pokedesk", (req, res) => {
 	res.status(200).json({ message: "Pokédex" });
 });
+
+router.get("/user/:id", (req, res), getUser);
 
 module.exports = router;
