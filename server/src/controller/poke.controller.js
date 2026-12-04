@@ -25,7 +25,6 @@ const registerUser = async (req, res) => {
     await User.create({ username, email: hashedEmail });
     res.status(201).json({ message: "User registered successfully" });
   } catch (error) {
-    // unique index race condition
     if (error.code === 11000) {
       return res.status(409).json({ message: "User already exists" });
     }
