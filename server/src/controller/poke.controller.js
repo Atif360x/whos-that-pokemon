@@ -2,6 +2,14 @@ const User = require("../model/user.model");
 const crypto = require("node:crypto");
 const jwt = require("jsonwebtoken");
 const config = require("../config/config");
+const {
+  getUserPokemons,
+  fetchRandomUnownedPokemon,
+  fetchPokemonById,
+  catchPokemon,
+  NoAvailablePokemonError,
+  PokemonApiError,
+} = require("../services/pokemon");
 
 const hashEmail = (email) =>
   crypto
@@ -72,4 +80,43 @@ const getUser = async (req, res) => {
   }
 };
 
-module.exports = { registerUser, loginUser, getUser };
+// ------------------------ pokemon related functions ------------------------ //
+
+const handleError = (err, res) => {
+  if (err instanceof NoAvailablePokemonError)
+    return res.status(404).json({ message: err.message });
+  if (err instanceof PokemonApiError)
+    return res.status(502).json({ message: "PokéAPI is down, try again" });
+  if (err.name === "CastError")
+    return res.status(400).json({ message: "Invalid user id" });
+  console.error(err);
+  res.status(500).json({ message: "Something went wrong" });
+};
+
+const getRandomPokemon = async (req, res) => {
+  try {
+    const owned = await getUserPokemons(req.params.userId);
+    const pokemon = await fetchRandomUnownedPokemon(owned);
+    res.json({
+      id: pokemon.id,
+      name: pokemon.name,
+      sprite: pokemon.sprites.back_shiny,
+    });
+  } catch (err) {
+    handleError(err, res);
+  }
+};
+
+const catchOne = async (req, res) => {
+  try {
+    const pokemon = await fetchPokemonById(req.body.id); // validate server-side
+    const saved = await catchPokemon(req.params.userId, pokemon);
+    if (!saved) return res.status(409).json({ message: "Already caught" });
+    res.status(201).json({ message: `Caught ${pokemon.name}!` });
+  } catch (err) {
+    handleError(err, res);
+  }
+};
+
+
+module.exports = { registerUser, loginUser, getUser, getRandomPokemon, catchOne };
